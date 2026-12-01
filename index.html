@@ -2,27 +2,30 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Books in Reels — интерактивные конспекты книг</title>
-<style>
-:root{--bg:#FAF9F5;--card:#fff;--text:#1F1E1D;--muted:#6B6A65;--border:#D9D7CF;--accent:#534AB7;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#1F1E1D;--card:#2A2927;--text:#ECEAE3;--muted:#A3A19A;--border:#44433F;--accent:#AFA9EC}}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--font)}
-main{max-width:780px;margin:0 auto;padding:40px 20px 80px}
-h1{font-size:28px;font-weight:600;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 28px}
-a.card{display:block;background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:16px 18px;margin:12px 0;color:var(--text);text-decoration:none}
-a.card:hover{border-color:var(--accent)}
-a.card b{display:block;font-size:18px;font-weight:600}
-a.card span{color:var(--muted);font-size:14px}
-</style>
+<meta name="description" content="Интерактивные конспекты технических книг: схемы, симуляторы и вопросы для самопроверки. Сейчас — «Высоконагруженные приложения» Клеппмана (DDIA).">
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Books in Reels — интерактивные конспекты книг">
+<meta property="og:description" content="Схемы, симуляторы и вопросы для самопроверки по техническим книгам.">
+<meta property="og:locale" content="ru_RU">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body>
-<main>
-<h1>Books in Reels</h1>
-<p class="sub">Интерактивные конспекты книг: схемы, симуляторы и вопросы для самопроверки.</p>
-<a class="card" href="ddia/index.html"><b>Клеппман — «Высоконагруженные приложения» (DDIA)</b><span>Карта книги и план чтения</span></a>
-<a class="card" href="ddia/ch01.html"><b>DDIA, глава 1 — интерактивный тренажёр</b><span>Надёжность, масштабируемость, сопровождаемость: лента Twitter, перцентили, хвостовая задержка</span></a>
+<a class="skip-link" href="#top">К содержанию</a>
+<main id="top">
+<h1>Технические книги, которые можно покликать</h1>
+<p class="sub">Конспекты со схемами, симуляторами и вопросами для самопроверки. Каждая глава — короткий рилс и страница, где всё из него можно потрогать руками.</p>
+
+<div class="books">
+<a class="card" href="ddia/ch01.html"><b>DDIA, глава 1: надёжность, масштаб, сопровождение</b><span>Лента Twitter, перцентили и симулятор хвостовой задержки: почему 20 сервисов по 1% дают 18% медленных запросов.</span><span class="go">Открыть тренажёр →</span></a>
+<a class="card" href="ddia/index.html"><b>Клеппман — «Высоконагруженные приложения»</b><span>Карта 12 глав, план чтения на 14 недель и живые примеры из блогов компаний.</span><span class="go">Открыть карту книги →</span></a>
+</div>
 </main>
 </body>
 </html>

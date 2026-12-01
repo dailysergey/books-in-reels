@@ -2,68 +2,24 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DDIA — Глава 1. Надёжность, масштабируемость, сопровождаемость</title>
-<style>
-:root{
-  --bg:#FAF9F5;--card:#FFFFFF;--text:#1F1E1D;--muted:#6B6A65;--border:#D9D7CF;--neutral:#EFEDE6;--accent:#534AB7;
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#1F1E1D;--card:#2A2927;--text:#ECEAE3;--muted:#A3A19A;--border:#44433F;--neutral:#34332F;--accent:#AFA9EC;}
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--font)}
-main{max-width:780px;margin:0 auto;padding:32px 20px 80px}
-h1{font-size:26px;font-weight:500;margin:0 0 4px}
-h2{font-size:20px;font-weight:500;margin:40px 0 8px}
-h3{font-size:17px;font-weight:500;margin:24px 0 6px}
-a{color:var(--accent)}
-.sub{color:var(--muted);margin:0 0 24px}
-.card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:16px;margin:16px 0}
-.nav{display:flex;justify-content:space-between;font-size:14px;margin-bottom:24px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{border-bottom:0.5px solid var(--border);padding:8px 6px;text-align:left;vertical-align:top}
-th{font-weight:500;color:var(--muted)}
-td.part{font-weight:500;padding-top:18px}
-code{background:var(--neutral);padding:1px 5px;border-radius:4px;font-size:14px}
-details{border:0.5px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--card)}
-summary{cursor:pointer}
-.callout{border-left:3px solid var(--accent);padding:4px 14px;margin:16px 0;color:var(--muted)}
-
-/* SVG diagram classes */
-svg .t{font:400 14px var(--font);fill:var(--text)}
-svg .ts{font:400 12px var(--font);fill:var(--muted)}
-svg .th{font:500 14px var(--font);fill:var(--text)}
-svg .box{fill:var(--neutral);stroke:var(--border)}
-svg .arr{stroke:var(--muted);stroke-width:1.5;fill:none}
-svg .node{cursor:pointer}
-svg .node:hover{opacity:.8}
-svg a{text-decoration:none}
-.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
-.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
-.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th,.c-coral>.t{fill:#712B13}.c-coral>.ts{fill:#993C1D}
-.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
-@media (prefers-color-scheme:dark){
-  .c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#EEEDFE}.c-purple>.ts{fill:#CECBF6}
-  .c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#E1F5EE}.c-teal>.ts{fill:#9FE1CB}
-  .c-coral>rect{fill:#712B13;stroke:#F0997B}.c-coral>.th,.c-coral>.t{fill:#FAECE7}.c-coral>.ts{fill:#F5C4B3}
-  .c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#F1EFE8}.c-gray>.ts{fill:#D3D1C7}
-}
-
-/* Tail latency widget */
-.cells{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
-.cell{width:14px;height:14px;border-radius:3px;background:var(--neutral);border:0.5px solid var(--border)}
-.cell.slow{background:#F0997B;border-color:#993C1D}
-.row{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin:8px 0;flex-wrap:wrap}
-.row .lbl{min-width:220px}
-.bar{height:12px;border-radius:6px;background:var(--neutral);flex:1;min-width:120px;overflow:hidden}
-.fill{height:100%;background:#D85A30;width:0;transition:width .2s}
-</style>
+<meta name="description" content="Интерактивный тренажёр по главе 1 DDIA: надёжность, масштабируемость, сопровождаемость, лента Twitter и хвостовая задержка p99.">
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DDIA — Глава 1. Надёжность, масштабируемость, сопровождаемость">
+<meta property="og:description" content="Интерактивный тренажёр по главе 1 DDIA: надёжность, масштабируемость, сопровождаемость, лента Twitter и хвостовая задержка p99.">
+<meta property="og:locale" content="ru_RU">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=3">
 </head>
 <body>
-<main>
-<div class="nav"><a href="index.html">← Карта книги</a><span style="color:var(--muted)">Глава 2 — скоро</span></div>
+<a class="skip-link" href="#top">К содержанию</a>
+<main id="top">
+<div class="nav"><a href="index.html">← Карта книги</a><span class="muted">Глава 2 — скоро</span></div>
 <h1>Глава 1. Надёжные, масштабируемые и удобные в сопровождении приложения</h1>
 <p class="sub">Часть I. Основы информационных систем</p>
 
@@ -77,9 +33,9 @@ svg a{text-decoration:none}
 <path d="M340 84 L340 102 L130 102 L130 118" class="arr" marker-end="url(#arrow)"/>
 <line x1="340" y1="84" x2="340" y2="118" class="arr" marker-end="url(#arrow)"/>
 <path d="M340 84 L340 102 L550 102 L550 118" class="arr" marker-end="url(#arrow)"/>
-<a href="#reliability"><g class="node c-purple"><rect x="40" y="120" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="130" y="138" text-anchor="middle" dominant-baseline="central">Надёжность</text><text class="ts" x="130" y="158" text-anchor="middle" dominant-baseline="central">работает, когда ломается</text></g></a>
-<a href="#scalability"><g class="node c-purple"><rect x="250" y="120" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="138" text-anchor="middle" dominant-baseline="central">Масштабируемость</text><text class="ts" x="340" y="158" text-anchor="middle" dominant-baseline="central">справляется с ростом</text></g></a>
-<a href="#maintainability"><g class="node c-purple"><rect x="460" y="120" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="550" y="138" text-anchor="middle" dominant-baseline="central">Сопровождаемость</text><text class="ts" x="550" y="158" text-anchor="middle" dominant-baseline="central">людям удобно работать</text></g></a>
+<a href="#reliability"><g class="node c-blue"><rect x="40" y="120" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="130" y="138" text-anchor="middle" dominant-baseline="central">Надёжность</text><text class="ts" x="130" y="158" text-anchor="middle" dominant-baseline="central">работает, когда ломается</text></g></a>
+<a href="#scalability"><g class="node c-blue"><rect x="250" y="120" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="138" text-anchor="middle" dominant-baseline="central">Масштабируемость</text><text class="ts" x="340" y="158" text-anchor="middle" dominant-baseline="central">справляется с ростом</text></g></a>
+<a href="#maintainability"><g class="node c-blue"><rect x="460" y="120" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="550" y="138" text-anchor="middle" dominant-baseline="central">Сопровождаемость</text><text class="ts" x="550" y="158" text-anchor="middle" dominant-baseline="central">людям удобно работать</text></g></a>
 <a href="#reliability"><g class="node c-gray"><rect x="40" y="200" width="180" height="44" rx="8" stroke-width="0.5"/><text class="t" x="130" y="222" text-anchor="middle" dominant-baseline="central">Аппаратные сбои</text></g></a>
 <a href="#reliability"><g class="node c-gray"><rect x="40" y="256" width="180" height="44" rx="8" stroke-width="0.5"/><text class="t" x="130" y="278" text-anchor="middle" dominant-baseline="central">Ошибки ПО</text></g></a>
 <a href="#reliability"><g class="node c-gray"><rect x="40" y="312" width="180" height="44" rx="8" stroke-width="0.5"/><text class="t" x="130" y="334" text-anchor="middle" dominant-baseline="central">Человеческий фактор</text></g></a>
@@ -109,9 +65,9 @@ svg a{text-decoration:none}
 <svg width="100%" viewBox="0 0 680 400" role="img"><title>Два подхода к ленте Twitter</title><desc>Сборка при чтении через JOIN против раскладки твитов в кеши при записи, плюс гибрид.</desc>
 <defs><marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
 <text class="th" x="40" y="44">Подход 1: работа при чтении</text>
-<g class="c-purple"><rect x="40" y="60" width="170" height="56" rx="8" stroke-width="0.5"/><text class="th" x="125" y="78" text-anchor="middle" dominant-baseline="central">Запрос ленты</text><text class="ts" x="125" y="98" text-anchor="middle" dominant-baseline="central">300k запросов/с</text></g>
-<g class="c-purple"><rect x="255" y="60" width="170" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="78" text-anchor="middle" dominant-baseline="central">JOIN по подпискам</text><text class="ts" x="340" y="98" text-anchor="middle" dominant-baseline="central">дорого на каждое чтение</text></g>
-<g class="c-purple"><rect x="470" y="60" width="170" height="56" rx="8" stroke-width="0.5"/><text class="th" x="555" y="78" text-anchor="middle" dominant-baseline="central">Лента</text><text class="ts" x="555" y="98" text-anchor="middle" dominant-baseline="central">собрана на лету</text></g>
+<g class="c-blue"><rect x="40" y="60" width="170" height="56" rx="8" stroke-width="0.5"/><text class="th" x="125" y="78" text-anchor="middle" dominant-baseline="central">Запрос ленты</text><text class="ts" x="125" y="98" text-anchor="middle" dominant-baseline="central">300k запросов/с</text></g>
+<g class="c-blue"><rect x="255" y="60" width="170" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="78" text-anchor="middle" dominant-baseline="central">JOIN по подпискам</text><text class="ts" x="340" y="98" text-anchor="middle" dominant-baseline="central">дорого на каждое чтение</text></g>
+<g class="c-blue"><rect x="470" y="60" width="170" height="56" rx="8" stroke-width="0.5"/><text class="th" x="555" y="78" text-anchor="middle" dominant-baseline="central">Лента</text><text class="ts" x="555" y="98" text-anchor="middle" dominant-baseline="central">собрана на лету</text></g>
 <line x1="210" y1="88" x2="253" y2="88" class="arr" marker-end="url(#arrow2)"/>
 <line x1="425" y1="88" x2="468" y2="88" class="arr" marker-end="url(#arrow2)"/>
 <text class="th" x="40" y="174">Подход 2: работа при записи (fan-out)</text>
@@ -134,11 +90,11 @@ svg a{text-decoration:none}
 <li><b>Усиление хвостовой задержки:</b> если запрос ждёт n бэкендов, доля медленных ответов = 1 − (1 − p)<sup>n</sup>. Попробуй:</li>
 </ul>
 <div class="card">
-<div class="row"><span class="lbl">Бэкендов на один запрос</span><input type="range" id="n" min="1" max="100" value="1" style="flex:1" oninput="upd()"><span id="nv" style="min-width:32px;text-align:right;color:var(--text)">1</span></div>
-<div class="row"><span class="lbl">Медленный хвост каждого</span><select id="p" onchange="upd()"><option value="0.01">p99: 1% вызовов медленные</option><option value="0.001">p999: 0,1% вызовов медленные</option></select></div>
+<div class="row"><span class="lbl">Бэкендов на один запрос</span><input type="range" id="n" min="1" max="100" value="1" style="flex:1" oninput="upd()" aria-label="Бэкендов на один запрос"><span id="nv" class="val" style="min-width:32px;text-align:right">1</span></div>
+<div class="row"><span class="lbl">Медленный хвост каждого</span><select id="p" onchange="upd()" aria-label="Медленный хвост каждого бэкенда"><option value="0.01">p99: 1% вызовов медленные</option><option value="0.001">p999: 0,1% вызовов медленные</option></select></div>
 <div class="cells" id="cells" aria-hidden="true"></div>
-<div class="row"><span class="lbl">Запросов пользователя медленные</span><div class="bar"><div class="fill" id="fill"></div></div><span id="res" style="min-width:56px;text-align:right;font-size:18px;color:var(--text)">1%</span></div>
-<div style="font-size:13px;color:var(--muted);margin-top:8px">Клетки — бэкенды одного запроса; оранжевые ответили медленно в случайном прогоне. <button onclick="upd()">Новый прогон</button></div>
+<div class="row"><span class="lbl">Запросов пользователя медленные</span><div class="bar"><div class="fill" id="fill"></div></div><span id="res" class="val" style="min-width:64px;text-align:right;font-size:22px;font-weight:600" aria-live="polite">1%</span></div>
+<div class="row" style="justify-content:space-between;margin-top:var(--s-4)"><span class="note" style="margin:0;max-width:440px">Клетки — бэкенды одного запроса; оранжевые ответили медленно в случайном прогоне.</span><button type="button" onclick="upd()">Новый прогон</button></div>
 </div>
 
 <h3 id="scaling">Как масштабироваться</h3>
@@ -157,14 +113,14 @@ svg a{text-decoration:none}
 </ul>
 
 <h2 id="cases">Живые примеры</h2>
-<p class="sub" style="margin:8px 0">Источник — база Evidently AI, в скобках номер кейса. Статус: ☐ не проверен · ✓ подходит · ◐ подходит частично · ✗ не подходит. Непроверенные кейсы отобраны только по названиям.</p>
-<table>
+<p class="note">Источник — база Evidently AI, в скобках номер кейса. Статус: ☐ не проверен · ✓ подходит · ◐ подходит частично · ✗ не подходит. Непроверенные кейсы отобраны только по названиям.</p>
+<div class="table-wrap"><table>
 <tr><th>Кейс</th><th>Что в статье</th><th>Статус</th></tr>
-<tr><td><a href="https://tech.trivago.com/post/2025-02-13-how-we-aggregate-70-billion-prices-to-show-price-context-to-our-users" target="_blank" rel="noopener">Trivago — 70 млрд цен</a> (#87, 2025)</td><td>Агрегаты по ценам считают заранее пакетом в BigQuery, а не при запросе, чтобы не нагружать приложение. Это тот же выбор, что у Twitter: работать при записи. Цифр запросов/с нет, только объёмы: ~14 млрд строк в день. Бонус: перцентили вместо min/avg/max (для цен) и Kafka → BigQuery → Kafka для глав 10–11</td><td style="text-align:center">✓</td></tr>
-<tr><td><a href="https://www.getyourguide.careers/posts/powering-millions-of-real-time-rankings-with-production-ai" target="_blank" rel="noopener">GetYourGuide — миллионы ранжирований в реальном времени</a> (#396, 2024)</td><td>30 млн ранжирований в день, ответ &lt; 80 мс, онлайн-хранилище признаков на Redis с p99 &lt; 7 мс. Автомасштабирование под сезонные пики вместо запаса мощности сэкономило ~50%. Чего нет: поведения при отказе хранилища признаков — хороший вопрос про надёжность</td><td style="text-align:center">✓</td></tr>
-<tr><td><a href="https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/" target="_blank" rel="noopener">Meta — масштабирование Instagram Explore</a> (#550, 2023)</td><td>В основном про ML-модели, цифр задержки нет. К главе 1 относится одна идея: часть рекомендаций считают заранее в часы низкой нагрузки, чтобы выдержать пик, а эмбеддинги кешируют</td><td style="text-align:center">◐</td></tr>
-</table>
-<p class="sub" style="margin-top:12px">Кейс Uber перенесён к главе 3: статья про индексы и шарды, а не про рост нагрузки.</p>
+<tr><td><a href="https://tech.trivago.com/post/2025-02-13-how-we-aggregate-70-billion-prices-to-show-price-context-to-our-users" target="_blank" rel="noopener">Trivago — 70 млрд цен</a> (#87, 2025)</td><td>Агрегаты по ценам считают заранее пакетом в BigQuery, а не при запросе, чтобы не нагружать приложение. Это тот же выбор, что у Twitter: работать при записи. Цифр запросов/с нет, только объёмы: ~14 млрд строк в день. Бонус: перцентили вместо min/avg/max (для цен) и Kafka → BigQuery → Kafka для глав 10–11</td><td class="c">✓</td></tr>
+<tr><td><a href="https://www.getyourguide.careers/posts/powering-millions-of-real-time-rankings-with-production-ai" target="_blank" rel="noopener">GetYourGuide — миллионы ранжирований в реальном времени</a> (#396, 2024)</td><td>30 млн ранжирований в день, ответ &lt; 80 мс, онлайн-хранилище признаков на Redis с p99 &lt; 7 мс. Автомасштабирование под сезонные пики вместо запаса мощности сэкономило ~50%. Чего нет: поведения при отказе хранилища признаков — хороший вопрос про надёжность</td><td class="c">✓</td></tr>
+<tr><td><a href="https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/" target="_blank" rel="noopener">Meta — масштабирование Instagram Explore</a> (#550, 2023)</td><td>В основном про ML-модели, цифр задержки нет. К главе 1 относится одна идея: часть рекомендаций считают заранее в часы низкой нагрузки, чтобы выдержать пик, а эмбеддинги кешируют</td><td class="c">◐</td></tr>
+</table></div>
+<p class="note">Кейс Uber перенесён к главе 3: статья про индексы и шарды, а не про рост нагрузки.</p>
 
 <h2>Вопросы для самопроверки</h2>
 <details><summary>1. Чем неисправность отличается от отказа?</summary>Неисправность — сломался компонент; отказ — система целиком перестала обслуживать пользователя. Найди пример из своей системы, где неисправность не стала отказом.</details>
@@ -174,7 +130,7 @@ svg a{text-decoration:none}
 <details><summary>5. Запрос вызывает 20 бэкендов, у каждого p99 = 100 мс. Какая доля запросов будет медленнее 100 мс?</summary>1 − 0,99<sup>20</sup> ≈ 18%.</details>
 <details><summary>6. Пример случайной сложности в твоём коде?</summary>Какая абстракция могла бы её убрать?</details>
 
-<div class="nav" style="margin-top:40px"><a href="index.html">← Карта книги</a><span style="color:var(--muted)">Глава 2 — скоро</span></div>
+<div class="nav" style="margin-top:var(--s-8)"><a href="index.html">← Карта книги</a><span class="muted">Глава 2 — скоро</span></div>
 </main>
 <script>
 function upd(){
