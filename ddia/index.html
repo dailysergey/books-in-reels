@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DDIA — карта книги</title>
+<style>
+:root{
+  --bg:#FAF9F5;--card:#FFFFFF;--text:#1F1E1D;--muted:#6B6A65;--border:#D9D7CF;--neutral:#EFEDE6;--accent:#534AB7;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1F1E1D;--card:#2A2927;--text:#ECEAE3;--muted:#A3A19A;--border:#44433F;--neutral:#34332F;--accent:#AFA9EC;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--font)}
+main{max-width:780px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:26px;font-weight:500;margin:0 0 4px}
+h2{font-size:20px;font-weight:500;margin:40px 0 8px}
+h3{font-size:17px;font-weight:500;margin:24px 0 6px}
+a{color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border:0.5px solid var(--border);border-radius:12px;padding:16px;margin:16px 0}
+.nav{display:flex;justify-content:space-between;font-size:14px;margin-bottom:24px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:0.5px solid var(--border);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--muted)}
+td.part{font-weight:500;padding-top:18px}
+code{background:var(--neutral);padding:1px 5px;border-radius:4px;font-size:14px}
+details{border:0.5px solid var(--border);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--card)}
+summary{cursor:pointer}
+.callout{border-left:3px solid var(--accent);padding:4px 14px;margin:16px 0;color:var(--muted)}
+
+/* SVG diagram classes */
+svg .t{font:400 14px var(--font);fill:var(--text)}
+svg .ts{font:400 12px var(--font);fill:var(--muted)}
+svg .th{font:500 14px var(--font);fill:var(--text)}
+svg .box{fill:var(--neutral);stroke:var(--border)}
+svg .arr{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .node{cursor:pointer}
+svg .node:hover{opacity:.8}
+svg a{text-decoration:none}
+.c-purple>rect{fill:#EEEDFE;stroke:#534AB7}.c-purple>.th,.c-purple>.t{fill:#3C3489}.c-purple>.ts{fill:#534AB7}
+.c-teal>rect{fill:#E1F5EE;stroke:#0F6E56}.c-teal>.th,.c-teal>.t{fill:#085041}.c-teal>.ts{fill:#0F6E56}
+.c-coral>rect{fill:#FAECE7;stroke:#993C1D}.c-coral>.th,.c-coral>.t{fill:#712B13}.c-coral>.ts{fill:#993C1D}
+.c-gray>rect{fill:#F1EFE8;stroke:#5F5E5A}.c-gray>.th,.c-gray>.t{fill:#444441}.c-gray>.ts{fill:#5F5E5A}
+@media (prefers-color-scheme:dark){
+  .c-purple>rect{fill:#3C3489;stroke:#AFA9EC}.c-purple>.th,.c-purple>.t{fill:#EEEDFE}.c-purple>.ts{fill:#CECBF6}
+  .c-teal>rect{fill:#085041;stroke:#5DCAA5}.c-teal>.th,.c-teal>.t{fill:#E1F5EE}.c-teal>.ts{fill:#9FE1CB}
+  .c-coral>rect{fill:#712B13;stroke:#F0997B}.c-coral>.th,.c-coral>.t{fill:#FAECE7}.c-coral>.ts{fill:#F5C4B3}
+  .c-gray>rect{fill:#444441;stroke:#B4B2A9}.c-gray>.th,.c-gray>.t{fill:#F1EFE8}.c-gray>.ts{fill:#D3D1C7}
+}
+
+/* Tail latency widget */
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.cell{width:14px;height:14px;border-radius:3px;background:var(--neutral);border:0.5px solid var(--border)}
+.cell.slow{background:#F0997B;border-color:#993C1D}
+.row{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);margin:8px 0;flex-wrap:wrap}
+.row .lbl{min-width:220px}
+.bar{height:12px;border-radius:6px;background:var(--neutral);flex:1;min-width:120px;overflow:hidden}
+.fill{height:100%;background:#D85A30;width:0;transition:width .2s}
+</style>
+</head>
+<body>
+<main>
+<h1>Клеппман — «Высоконагруженные приложения»</h1>
+<p class="sub">Карта книги и план чтения. Нажми на главу, чтобы открыть её схемы (готовые главы — ссылки).</p>
+
+<div class="callout">Главная мысль книги: идеальной базы данных нет, у каждого решения есть цена. Каждая глава учит видеть, чем ты платишь за конкретное свойство.</div>
+
+<div class="card">
+<svg width="100%" viewBox="0 0 680 480" role="img"><title>Карта книги</title><desc>Три части книги и 12 глав.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<g class="c-purple"><rect x="40" y="40" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="130" y="58" text-anchor="middle" dominant-baseline="central">Часть I. Основы</text><text class="ts" x="130" y="78" text-anchor="middle" dominant-baseline="central">одна машина</text></g>
+<g class="c-teal"><rect x="250" y="40" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="340" y="58" text-anchor="middle" dominant-baseline="central">Часть II. Распределение</text><text class="ts" x="340" y="78" text-anchor="middle" dominant-baseline="central">много машин</text></g>
+<g class="c-coral"><rect x="460" y="40" width="180" height="56" rx="8" stroke-width="0.5"/><text class="th" x="550" y="58" text-anchor="middle" dominant-baseline="central">Часть III. Производные</text><text class="ts" x="550" y="78" text-anchor="middle" dominant-baseline="central">системы из систем</text></g>
+<line x1="222" y1="68" x2="247" y2="68" class="arr" marker-end="url(#arrow)"/>
+<line x1="432" y1="68" x2="457" y2="68" class="arr" marker-end="url(#arrow)"/>
+<a href="ch01.html"><g class="node c-purple"><rect x="40" y="120" width="180" height="52" rx="8" stroke-width="1.5"/><text class="th" x="130" y="137" text-anchor="middle" dominant-baseline="central">1. Надёжность ✓</text><text class="ts" x="130" y="156" text-anchor="middle" dominant-baseline="central">нагрузка, перцентили</text></g></a>
+<g class="c-purple"><rect x="40" y="186" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="130" y="203" text-anchor="middle" dominant-baseline="central">2. Модели данных</text><text class="ts" x="130" y="222" text-anchor="middle" dominant-baseline="central">SQL, документы, графы</text></g>
+<g class="c-purple"><rect x="40" y="252" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="130" y="269" text-anchor="middle" dominant-baseline="central">3. Хранение</text><text class="ts" x="130" y="288" text-anchor="middle" dominant-baseline="central">LSM-tree, B-tree</text></g>
+<g class="c-purple"><rect x="40" y="318" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="130" y="335" text-anchor="middle" dominant-baseline="central">4. Кодирование</text><text class="ts" x="130" y="354" text-anchor="middle" dominant-baseline="central">схемы, эволюция</text></g>
+<g class="c-teal"><rect x="250" y="120" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="340" y="137" text-anchor="middle" dominant-baseline="central">5. Репликация</text><text class="ts" x="340" y="156" text-anchor="middle" dominant-baseline="central">лидеры, отставание</text></g>
+<g class="c-teal"><rect x="250" y="186" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="340" y="203" text-anchor="middle" dominant-baseline="central">6. Шардирование</text><text class="ts" x="340" y="222" text-anchor="middle" dominant-baseline="central">ключи, ребалансировка</text></g>
+<g class="c-teal"><rect x="250" y="252" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="340" y="269" text-anchor="middle" dominant-baseline="central">7. Транзакции</text><text class="ts" x="340" y="288" text-anchor="middle" dominant-baseline="central">ACID, изоляция</text></g>
+<g class="c-teal"><rect x="250" y="318" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="340" y="335" text-anchor="middle" dominant-baseline="central">8. Что ломается</text><text class="ts" x="340" y="354" text-anchor="middle" dominant-baseline="central">сеть, часы, паузы</text></g>
+<g class="c-teal"><rect x="250" y="384" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="340" y="401" text-anchor="middle" dominant-baseline="central">9. Консенсус</text><text class="ts" x="340" y="420" text-anchor="middle" dominant-baseline="central">линеаризуемость, порядок</text></g>
+<g class="c-coral"><rect x="460" y="120" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="550" y="137" text-anchor="middle" dominant-baseline="central">10. Пакетная</text><text class="ts" x="550" y="156" text-anchor="middle" dominant-baseline="central">MapReduce, dataflow</text></g>
+<g class="c-coral"><rect x="460" y="186" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="550" y="203" text-anchor="middle" dominant-baseline="central">11. Потоковая</text><text class="ts" x="550" y="222" text-anchor="middle" dominant-baseline="central">лог, CDC, события</text></g>
+<g class="c-coral"><rect x="460" y="252" width="180" height="52" rx="8" stroke-width="0.5"/><text class="th" x="550" y="269" text-anchor="middle" dominant-baseline="central">12. Будущее</text><text class="ts" x="550" y="288" text-anchor="middle" dominant-baseline="central">сборка из систем</text></g>
+</svg>
+</div>
+
+<h2>План чтения (~14 недель)</h2>
+<table>
+<tr><th>#</th><th>Глава</th><th>Недели</th><th>Главный вопрос</th></tr>
+<tr><td class="part" colspan="4">Часть I. Основы информационных систем — одна машина</td></tr>
+<tr><td>1</td><td><a href="ch01.html">Надёжные, масштабируемые и удобные в сопровождении приложения</a></td><td>1</td><td>Как измерять нагрузку и производительность?</td></tr>
+<tr><td>2</td><td>Модели данных и языки запросов</td><td>1</td><td>Реляционная, документная или графовая модель?</td></tr>
+<tr><td>3</td><td>Подсистемы хранения и извлечение данных</td><td>2</td><td>Как БД кладёт данные на диск и находит их?</td></tr>
+<tr><td>4</td><td>Кодирование и эволюция</td><td>1</td><td>Как менять схему, не ломая старый код?</td></tr>
+<tr><td class="part" colspan="4">Часть II. Распределённые данные — много машин</td></tr>
+<tr><td>5</td><td>Репликация</td><td>2</td><td>Как держать копии данных на нескольких узлах?</td></tr>
+<tr><td>6</td><td>Секционирование (шардирование)</td><td>1</td><td>Как разделить данные, когда не влезают на один узел?</td></tr>
+<tr><td>7</td><td>Транзакции</td><td>2</td><td>Какие гарантии даёт ACID и уровни изоляции?</td></tr>
+<tr><td>8</td><td>Проблемы распределённых систем</td><td>1</td><td>Что может пойти не так в сети, часах, процессах?</td></tr>
+<tr><td>9</td><td>Согласованность и консенсус</td><td>2</td><td>Линеаризуемость, порядок, консенсус — как и зачем?</td></tr>
+<tr><td class="part" colspan="4">Часть III. Производные данные — системы из систем</td></tr>
+<tr><td>10</td><td>Пакетная обработка</td><td>1</td><td>Как обрабатывать большие объёмы целиком?</td></tr>
+<tr><td>11</td><td>Потоковая обработка</td><td>1</td><td>Как обрабатывать бесконечный поток событий?</td></tr>
+<tr><td>12</td><td>Будущее информационных систем</td><td>1</td><td>Как собрать надёжную систему из разных инструментов?</td></tr>
+</table>
+
+<h2>Живые примеры по главам</h2>
+<p class="sub" style="margin:8px 0">Источник — база Evidently AI, в скобках номер кейса. Статус: ☐ не проверен · ✓ подходит · ◐ подходит частично · ✗ не подходит. Непроверенные кейсы отобраны только по названиям.</p>
+<table>
+<tr><th>Гл.</th><th>Кейс</th><th>Что в статье</th><th>Статус</th></tr>
+<tr><td>1</td><td><a href="https://tech.trivago.com/post/2025-02-13-how-we-aggregate-70-billion-prices-to-show-price-context-to-our-users" target="_blank" rel="noopener">Trivago — 70 млрд цен</a> (#87, 2025)</td><td>Агрегаты по ценам считают заранее пакетом в BigQuery, а не при запросе, чтобы не нагружать приложение. Это тот же выбор, что у Twitter: работать при записи. Цифр запросов/с нет, только объёмы: ~14 млрд строк в день. Бонус: перцентили вместо min/avg/max (для цен) и Kafka → BigQuery → Kafka для глав 10–11</td><td style="text-align:center">✓</td></tr>
+<tr><td>1</td><td><a href="https://www.getyourguide.careers/posts/powering-millions-of-real-time-rankings-with-production-ai" target="_blank" rel="noopener">GetYourGuide — миллионы ранжирований в реальном времени</a> (#396, 2024)</td><td>30 млн ранжирований в день, ответ &lt; 80 мс, онлайн-хранилище признаков на Redis с p99 &lt; 7 мс. Автомасштабирование под сезонные пики вместо запаса мощности сэкономило ~50%. Чего нет: поведения при отказе хранилища признаков — хороший вопрос про надёжность</td><td style="text-align:center">✓</td></tr>
+<tr><td>1</td><td><a href="https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/" target="_blank" rel="noopener">Meta — масштабирование Instagram Explore</a> (#550, 2023)</td><td>В основном про ML-модели, цифр задержки нет. К главе 1 относится одна идея: часть рекомендаций считают заранее в часы низкой нагрузки, чтобы выдержать пик, а эмбеддинги кешируют</td><td style="text-align:center">◐</td></tr>
+<tr><td>2</td><td><a href="https://medium.com/paypal-tech/how-paypal-uses-real-time-graph-database-and-graph-analysis-to-fight-fraud-96a2b918619a" target="_blank" rel="noopener">PayPal — графовая БД в реальном времени</a> (#707, 2021)</td><td>Почему граф, а не таблицы</td><td style="text-align:center">☐</td></tr>
+<tr><td>2</td><td><a href="https://medium.com/booking-com-development/leverage-graph-technology-for-real-time-fraud-detection-and-prevention-438336076ea5" target="_blank" rel="noopener">Booking — графы против мошенничества</a> (#313, 2024)</td><td>Графовая модель и запросы</td><td style="text-align:center">☐</td></tr>
+<tr><td>3</td><td><a href="https://www.uber.com/en-GB/blog/evolution-and-scale-of-ubers-delivery-search-platform/" target="_blank" rel="noopener">Uber — семантический поиск доставки</a> (#118, 2025)</td><td>Несмотря на название, не про эволюцию с ростом. Индекс HNSW на миллиардах документов, разбит на шарды (гл. 6); квантизация int7 вдвое снизила задержку; индекс пересобирается пакетно раз в две недели; новая версия эмбеддингов — вторая колонка в том же индексе (blue/green, близко к эволюции схем из гл. 4)</td><td style="text-align:center">✓</td></tr>
+<tr><td>3</td><td><a href="https://tech.instacart.com/real-time-fraud-detection-with-yoda-and-clickhouse-bd08e9dbe3f4" target="_blank" rel="noopener">Instacart — Yoda и ClickHouse</a> (#337, 2024)</td><td>Колоночное хранение для аналитики</td><td style="text-align:center">☐</td></tr>
+<tr><td>3</td><td><a href="https://vinted.engineering/2023/10/09/adopting-vespa-for-recommendation-retrieval/" target="_blank" rel="noopener">Vinted — переход на Vespa</a> (#434, 2023)</td><td>Индексы, выбор движка</td><td style="text-align:center">☐</td></tr>
+<tr><td>3</td><td><a href="https://arxiv.org/pdf/2209.07663.pdf" target="_blank" rel="noopener">TikTok Monolith</a> (#594, 2022)</td><td>Хеш-таблица эмбеддингов без коллизий</td><td style="text-align:center">☐</td></tr>
+<tr><td>3</td><td><a href="https://www.figma.com/blog/the-infrastructure-behind-ai-search-in-figma/" target="_blank" rel="noopener">Figma — инфраструктура AI-поиска</a> (#297, 2024)</td><td>Индексация, векторный поиск</td><td style="text-align:center">☐</td></tr>
+<tr><td>3</td><td><a href="https://medium.com/airtable-eng/building-a-resilient-embedding-system-for-semantic-search-at-airtable-d5fdf27807e2" target="_blank" rel="noopener">Airtable — устойчивая система эмбеддингов</a> (#351, 2024)</td><td>Хранение и обновление индекса</td><td style="text-align:center">☐</td></tr>
+<tr><td>8</td><td><a href="https://netflixtechblog.com/evolving-from-rule-based-classifier-machine-learning-powered-auto-remediation-in-netflix-data-039d5efd115b" target="_blank" rel="noopener">Netflix — автоисправление упавших задач</a> (#336, 2024)</td><td>Какие сбои бывают в data-платформе</td><td style="text-align:center">☐</td></tr>
+<tr><td>10</td><td><a href="https://blog.picnic.nl/running-demand-forecasting-machine-learning-models-at-scale-bd058c9d4aa7" target="_blank" rel="noopener">Picnic — прогноз спроса в масштабе</a> (#507, 2023)</td><td>Пакетные пайплайны</td><td style="text-align:center">☐</td></tr>
+<tr><td>10</td><td><a href="https://engineering.atspotify.com/2022/06/how-we-built-infrastructure-to-run-user-forecasts-at-spotify/" target="_blank" rel="noopener">Spotify — инфраструктура прогнозов</a> (#675, 2022)</td><td>Пакетная обработка, оркестрация</td><td style="text-align:center">☐</td></tr>
+<tr><td>10</td><td><a href="https://bytes.grubhub.com/forecasting-grubhub-order-volume-at-scale-a966c2f901d2" target="_blank" rel="noopener">Grubhub — прогноз объёма заказов</a> (#606, 2022)</td><td>Пакетная обработка в масштабе</td><td style="text-align:center">☐</td></tr>
+<tr><td>11</td><td><a href="https://building.nubank.com.br/presenting-precog-nubanks-real-time-event-ai/" target="_blank" rel="noopener">Nubank Precog — ИИ на событиях</a> (#436, 2023)</td><td>Потоки событий</td><td style="text-align:center">☐</td></tr>
+<tr><td>11</td><td><a href="https://medium.com/pinterest-engineering/how-pinterest-leverages-realtime-user-actions-in-recommendation-to-boost-homefeed-engagement-volume-165ae2e8cde8" target="_blank" rel="noopener">Pinterest — действия пользователей в реальном времени</a> (#663, 2022)</td><td>Потоковая обработка событий</td><td style="text-align:center">☐</td></tr>
+<tr><td>11</td><td><a href="https://www.etsy.com/uk/codeascraft/leveraging-real-time-user-actions-to-personalize-etsy-ads" target="_blank" rel="noopener">Etsy — реклама по действиям в реальном времени</a> (#422, 2023)</td><td>Потоковая обработка событий</td><td style="text-align:center">☐</td></tr>
+<tr><td>11</td><td><a href="https://tech.instacart.com/how-instacart-modernized-the-prediction-of-real-time-availability-for-hundreds-of-millions-of-items-59b2a82c89fe" target="_blank" rel="noopener">Instacart — наличие товаров в реальном времени</a> (#446, 2023; ранняя версия — <a href="https://tech.instacart.com/predicting-real-time-availability-of-200-million-grocery-items-in-us-canada-stores-61f43a16eafe" target="_blank" rel="noopener">#801, 2018</a>)</td><td>Пакет против потока, как система менялась за 5 лет</td><td style="text-align:center">☐</td></tr>
+<tr><td>12</td><td><a href="https://medium.com/pinterest-engineering/handling-online-offline-discrepancy-in-pinterest-ads-ranking-system-8fd662da4c2d" target="_blank" rel="noopener">Pinterest — расхождение онлайн и офлайн</a> (#377, 2024)</td><td>Согласованность производных данных</td><td style="text-align:center">☐</td></tr>
+<tr><td>12</td><td><a href="https://craft.faire.com/real-time-ranking-at-faire-part-2-the-feature-store-3f1013d3fe5d" target="_blank" rel="noopener">Faire — хранилище признаков</a> (#666, 2022)</td><td>Источник истины и производные представления</td><td style="text-align:center">☐</td></tr>
+</table>
+<p class="sub" style="margin-top:12px">Главы 4–7 (кодирование, репликация, шардирование, транзакции) в базе почти не покрыты: она про ML. Для них лучше брать примеры из своих систем или из блогов о базах данных.</p>
+
+<h2>Как работать с главой</h2>
+<ol>
+<li>До чтения — попробуй ответить на главный вопрос главы.</li>
+<li>Во время — выписывай термины своими словами в <code>chNN.md</code>.</li>
+<li>После — схема главы и вопросы для самопроверки.</li>
+<li>Найди в своих системах место, где этот компромисс уже сделан.</li>
+</ol>
+</main>
+</body>
+</html>
