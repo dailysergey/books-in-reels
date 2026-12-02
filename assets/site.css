@@ -167,3 +167,40 @@ footer.site { max-width: 800px; margin: 0 auto; padding: 0 var(--gut) var(--s-7)
   .card > svg { min-width: 600px; }
   .row .lbl { min-width: 0; width: 100%; }
 }
+
+/* ── книги и корешки: собираем главы, как книги на полку ──────
+   Книга — как та, что читает кабанчик на обложке: красный переплёт с тканевой фактурой,
+   тёмный корешок, обрез страниц справа, засечное название. */
+.shelf { display: flex; align-items: flex-end; gap: 14px; padding: 0 8px; margin: var(--s-6) 6px var(--s-7) 0; min-height: 220px;
+  border-bottom: 12px solid var(--ink); box-shadow: 0 6px 0 -2px rgba(29,26,22,.25); position: relative; flex-wrap: nowrap; padding-top: 18px; }
+.shelf::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; background: var(--hatch); pointer-events: none; }
+
+.book { --c: var(--red); position: relative; flex: none; width: 150px; height: 200px; display: block; text-decoration: none; color: #fff;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px), var(--c);
+  border: 1.5px solid var(--ink); border-radius: 2px 5px 5px 2px;
+  box-shadow: inset 14px 0 0 rgba(0,0,0,.22), inset 16px 0 0 rgba(255,255,255,.12), 4px 0 0 #efe6d4, 5px 0 0 var(--ink), 8px 0 0 #e6dcc7, 9px 0 0 var(--ink);
+  transform-origin: bottom left; transition: transform .25s var(--ease); }
+.book:hover { transform: translateY(-6px) rotate(-2deg); }
+.book .t { position: absolute; left: 26px; right: 12px; top: 26px; font: 700 26px/1 var(--serif); letter-spacing: -.01em; transform: rotate(-8deg); transform-origin: left top; }
+.book .t i { display: block; font-weight: 600; font-size: 17px; margin-top: 6px; }
+.book .a { position: absolute; left: 26px; right: 12px; bottom: 16px; font: 500 11px/1.3 var(--mono); letter-spacing: .04em; color: rgba(255,255,255,.85); }
+.book .rule { position: absolute; left: 26px; right: 14px; top: 12px; height: 2px; background: rgba(255,255,255,.55); }
+.book.soon { --c: var(--paper2); color: var(--muted); background: var(--paper2); border-style: dashed; box-shadow: none; pointer-events: none; }
+.book.soon .t { font-size: 18px; transform: none; color: var(--muted); }
+.book.soon .a { color: var(--muted); }
+
+/* корешки глав */
+.spine { position: relative; flex: none; width: 46px; height: var(--h, 190px); display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 10px 0 8px; text-decoration: none; border: 1.5px solid var(--ink); border-radius: 3px 3px 1px 1px; background: var(--paper2); color: var(--muted);
+  transition: transform .2s var(--ease); }
+.spine .n { font: 700 15px/1 var(--serif); }
+.spine .nm { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 12px/1.1 var(--sans); max-height: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spine.soon { border-style: dashed; background: transparent; }
+.spine.got { color: #fff; background: repeating-linear-gradient(0deg, rgba(0,0,0,.07) 0 1px, transparent 1px 3px), var(--red);
+  box-shadow: inset 0 10px 0 rgba(0,0,0,.18), inset 0 -10px 0 rgba(0,0,0,.18), 3px 0 0 var(--ink); }
+.spine.got::before, .spine.got::after { content: ""; position: absolute; left: 6px; right: 6px; height: 2px; background: rgba(255,255,255,.6); }
+.spine.got::before { top: 30px; } .spine.got::after { bottom: 30px; }
+a.spine.got:hover { transform: translateY(-8px); }
+.spine.lean { transform: rotate(-6deg); transform-origin: bottom right; margin-left: 10px; }
+.shelf-note { font: 500 12px/1.5 var(--mono); color: var(--muted); margin: calc(-1 * var(--s-5)) 0 var(--s-6); }
+@media (max-width: 640px) { .shelf { overflow-x: auto; overflow-y: hidden; padding-top: 24px; } .book { width: 120px; height: 165px; } .book .t { font-size: 21px; left: 22px; } .spine { width: 38px; } }
