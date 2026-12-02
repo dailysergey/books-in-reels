@@ -5,81 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DDIA, глава 1 по шагам: нагрузка, надёжность, перцентили</title>
 <meta name="description" content="Глава 1 книги Клеппмана «Designing Data-Intensive Applications» за 13 шагов с живыми схемами: надёжность, лента Twitter, перцентили p99, хвостовая задержка, агенты.">
-<meta name="theme-color" content="#0f1318">
+<meta name="theme-color" content="#f3ede2">
 <meta property="og:type" content="article">
 <meta property="og:title" content="DDIA, глава 1 по шагам">
 <meta property="og:description" content="Как измерять нагрузку и производительность: 13 шагов с живыми схемами.">
 <meta property="og:locale" content="ru_RU">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..800;1,7..72,400..600&family=Manrope:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
 <style>
-  /* Раскладка по образцу «Роутинг Qwen на H200»: шаги; слева текст 600px, справа живая схема 1000px на canvas.
-     На широком экране сцена 1600×900 масштабируется целиком; на вертикальном экране текст и схема идут друг под другом. */
+  /* «Книжная гравюра»: страница главы как разворот книги про кабанчика.
+     Бумага и тушь, засечный Literata для заголовков, красная плашка — как на обложке рилса,
+     схемы на canvas — штриховкой, как гравюра. Шаги — страницы: колонтитул сверху, фолио снизу. */
   :root {
-    --bg: #0f1318; --panel: #171d25; --line: #2a3340; --text: #e6edf3; --dim: #8b98a8;
-    --hit: #4fc3a1; --miss: #f0a24a; --queue: #ef6b5b; --acc: #7fb8ff;
-    --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-    color-scheme: dark;
+    --paper: #f3ede2; --paper2: #ebe3d4; --rule: #cdc3b1; --ink: #1d1a16; --ink2: #4a443b; --dim: #6f675b;
+    --red: #b3122e; --green: #2e6b4e; --ochre: #a86a12; --blue: #27466b;
+    --serif: "Literata", Georgia, serif; --sans: "Manrope", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
-  body { background: var(--bg); color: var(--text); font-family: var(--font); overflow: hidden; -webkit-font-smoothing: antialiased; }
-  #stage { position: fixed; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 0 0; }
-  #text { position: absolute; left: 0; top: 0; width: 600px; height: 900px; padding: 72px 40px 96px 84px;
-          display: flex; flex-direction: column; gap: 22px; transition: opacity .35s ease; }
-  #text.out { opacity: 0; }
-  .step { font-size: 15px; font-weight: 600; color: var(--dim); letter-spacing: .06em; }
-  .step a { color: var(--dim); text-decoration: none; } .step a:hover { color: var(--text); }
-  h1 { font-size: 42px; font-weight: 600; line-height: 1.12; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
-  p { font-size: 20px; line-height: 1.55; margin: 0; color: #c8d2dd; }
-  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
-  li { font-size: 18px; line-height: 1.45; color: #c8d2dd; padding-left: 26px; position: relative; }
-  li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 9px; height: 9px; border-radius: 2px; background: var(--dot, var(--dim)); }
-  li.hit { --dot: var(--hit); } li.miss { --dot: var(--miss); } li.queue { --dot: var(--queue); } li.acc { --dot: var(--acc); }
-  a { color: var(--acc); text-underline-offset: 3px; }
-  .fact { margin-top: auto; border-top: 1px solid var(--line); padding-top: 18px; display: flex; gap: 18px; align-items: baseline; }
-  .fact b { font-size: 40px; font-weight: 700; line-height: 1; white-space: nowrap; letter-spacing: -.02em; }
-  .fact span { font-size: 16px; line-height: 1.4; color: var(--dim); }
-  .hint { position: absolute; left: 84px; bottom: 34px; font-size: 13px; color: #6b7785; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--sans); overflow: hidden; -webkit-font-smoothing: antialiased;
+         background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.55), transparent 60%),
+           url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+  #stage { position: fixed; left: 50%; top: 50%; width: 1600px; height: 900px; transform-origin: 0 0; background: inherit; }
+  /* корешок между текстом и схемой */
+  #stage::before { content: ""; position: absolute; left: 600px; top: 64px; bottom: 64px; width: 1px;
+                   background: linear-gradient(transparent, var(--rule) 12%, var(--rule) 88%, transparent); }
+  #text { position: absolute; left: 0; top: 0; width: 600px; height: 900px; padding: 56px 48px 72px 72px;
+          display: flex; flex-direction: column; gap: 20px; transition: opacity .32s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+  #text.out { opacity: 0; transform: translateX(-18px) rotate(-.4deg); transform-origin: left bottom; }
+  .head { display: flex; justify-content: space-between; font: 500 13px/1 var(--mono); letter-spacing: .04em; color: var(--dim);
+          border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+  .head a { color: var(--dim); text-decoration: none; } .head a:hover { color: var(--red); }
+  /* красная плашка — как на обложке */
+  h1 { font: 700 40px/1.08 var(--serif); letter-spacing: -.01em; margin: 6px 0 4px; color: #fff; background: var(--red);
+       padding: 18px 22px 20px; text-wrap: balance; box-shadow: 6px 6px 0 var(--ink); position: relative; }
+  h1 .no { display: block; font: 600 13px/1 var(--mono); letter-spacing: .12em; color: rgba(255,255,255,.75); margin-bottom: 10px; }
+  p { font-size: 19px; line-height: 1.6; margin: 0; color: var(--ink2); }
+  p:first-of-type::first-letter { font: 700 3.1em/.8 var(--serif); float: left; margin: .06em .08em 0 0; color: var(--red); }
+  ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  li { font-size: 17px; line-height: 1.5; color: var(--ink2); padding-left: 24px; position: relative; }
+  li::before { content: "◆"; position: absolute; left: 2px; top: .05em; font-size: 12px; color: var(--dot, var(--dim)); }
+  li.hit { --dot: var(--green); } li.miss { --dot: var(--ochre); } li.queue { --dot: var(--red); } li.acc { --dot: var(--blue); }
+  a { color: var(--red); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .fact { margin-top: auto; display: flex; gap: 18px; align-items: center; border-top: 2px solid var(--ink); padding-top: 16px; }
+  .fact b { font: 800 46px/1 var(--serif); white-space: nowrap; color: var(--red); letter-spacing: -.02em; }
+  .fact span { font: italic 400 16px/1.45 var(--serif); color: var(--ink2); }
+  .folio { position: absolute; left: 72px; width: 480px; bottom: 30px; display: flex; justify-content: space-between; align-items: center;
+           font: 500 12px/1 var(--mono); color: var(--dim); letter-spacing: .04em; }
+  .folio b { font: 600 15px/1 var(--serif); color: var(--ink); }
   #viz { position: absolute; left: 600px; top: 0; width: 1000px; height: 900px; }
-  #nav { position: absolute; right: 56px; bottom: 34px; display: flex; gap: 10px; }
-  #nav button { width: 10px; height: 10px; border-radius: 5px; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: width .2s; }
-  #nav button[aria-current="true"] { background: var(--text); width: 28px; }
-  #nav button:focus-visible, a:focus-visible { outline: 2px solid var(--hit); outline-offset: 3px; }
+  /* кабанчик с обложки: бумага под ним просвечивает через multiply */
+  #emblem { position: absolute; left: 616px; top: 26px; width: 300px; mix-blend-mode: multiply; pointer-events: none;
+            opacity: 0; transform: translateY(10px) rotate(-3deg); transition: opacity .5s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  #emblem.on { opacity: 1; transform: none; }
+  #emblem.end { left: 240px; top: 470px; width: 300px; transform: rotate(4deg); }
+  #nav { position: absolute; right: 56px; bottom: 26px; display: flex; gap: 6px; }
+  #nav button { width: 22px; height: 26px; border: 0; padding: 0; background: none; cursor: pointer; font: 600 12px/1 var(--mono); color: var(--dim);
+                border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+  #nav button:hover { color: var(--ink); }
+  #nav button[aria-current="true"] { color: var(--red); border-color: var(--red); }
+  #nav button:focus-visible, a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
   /* вертикальный экран (телефон): обычная прокрутка, текст сверху, схема под ним */
   body.portrait { overflow: auto; }
-  body.portrait #stage { position: static; width: auto; height: auto; transform: none !important; padding-bottom: 72px; }
-  body.portrait #text { position: static; width: auto; height: auto; padding: 28px 20px 16px; gap: 16px; }
-  body.portrait h1 { font-size: 28px; }
+  body.portrait #stage { position: static; width: auto; height: auto; transform: none !important; padding-bottom: 64px; }
+  body.portrait #stage::before { display: none; }
+  body.portrait #text { position: static; width: auto; height: auto; padding: 22px 18px 12px; gap: 14px; }
+  body.portrait h1 { font-size: 26px; padding: 14px 16px 16px; box-shadow: 4px 4px 0 var(--ink); }
   body.portrait p { font-size: 17px; }
   body.portrait li { font-size: 16px; }
   body.portrait .fact { margin-top: 4px; }
-  body.portrait .fact b { font-size: 30px; }
-  body.portrait #viz { position: static; display: block; width: 100%; height: auto; aspect-ratio: 10 / 9; }
-  body.portrait .hint { display: none; }
-  body.portrait #nav { position: fixed; left: 0; right: 0; bottom: 0; justify-content: center; padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
-                       background: linear-gradient(transparent, var(--bg) 40%); }
-  body.portrait #nav button { width: 9px; height: 9px; }
-  body.portrait #nav button[aria-current="true"] { width: 22px; }
-  @media (prefers-reduced-motion: reduce) { #text { transition: none; } }
+  body.portrait .fact b { font-size: 34px; }
+  body.portrait #viz { position: static; display: block; width: 100%; height: auto; aspect-ratio: 10 / 9; border-top: 1px solid var(--rule); }
+  body.portrait .folio { display: none; }
+  body.portrait #emblem { display: none; }
+  body.portrait #nav { position: fixed; left: 0; right: 0; bottom: 0; justify-content: center; flex-wrap: wrap; padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+                       background: linear-gradient(rgba(243,237,226,0), var(--paper) 35%); }
+  @media (prefers-reduced-motion: reduce) { #text { transition: none; } #text.out { transform: none; } }
 </style>
 </head>
 <body>
 <div id="stage">
   <div id="text" aria-live="polite"></div>
   <canvas id="viz" aria-hidden="true"></canvas>
-  <div class="hint">← → или клик · F — полный экран</div>
+  <img id="emblem" src="../assets/boar.jpg" alt="" aria-hidden="true">
+  <div class="folio"><span>← → листать · F — полный экран</span><b id="folio"></b></div>
   <div id="nav" role="tablist" aria-label="Шаги"></div>
 </div>
 
 <script>
 (() => {
-  const K = { bg: '#0f1318', panel: '#171d25', panel2: '#1c232d', line: '#2a3340', text: '#e6edf3', dim: '#8b98a8', faint: '#56626f',
-              hit: '#4fc3a1', miss: '#f0a24a', queue: '#ef6b5b', acc: '#7fb8ff' };
-  const SES = ['#5b9cff', '#ff7ab6', '#4cc9d9', '#e8c547', '#8fd16a', '#ff8a3d'];
-  const FONT = '"Manrope", system-ui, sans-serif';
+  const K = { bg: '#f3ede2', panel: '#f7f2e8', panel2: '#e8e0cf', line: '#bdb19b', text: '#1d1a16', dim: '#6f675b', faint: '#9a917f',
+              hit: '#2e6b4e', miss: '#a86a12', queue: '#b3122e', acc: '#27466b', ink: '#1d1a16' };
+  const SES = ['#27466b', '#b3122e', '#2e6b4e', '#a86a12', '#4a443b', '#7a3b2e'];
+  const FONT = '"Manrope", system-ui, sans-serif', SERIF = '"Literata", Georgia, serif';
 
   // ── шаги ────────────────────────────────────────────────────────────
   const SLIDES = [
@@ -179,14 +201,21 @@
   const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
   const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
-  const txt = (t, x, y, size, color, weight = 500, align = 'left') => {
-    ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y);
+  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, Math.min(r, 3)); };
+  const txt = (t, x, y, size, color, weight = 500, align = 'left', fam = FONT) => {
+    ctx.font = `${weight} ${size}px ${fam}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(t, x, y);
   };
   const alpha = (hex, a) => hex + Math.round(clamp(a) * 255).toString(16).padStart(2, '0');
+  function hatch(x, y, w, h, color, step = 7, a = 0.22) {
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.strokeStyle = alpha(color, a); ctx.lineWidth = 1;
+    ctx.beginPath(); for (let d = -h; d < w; d += step) { ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); } ctx.stroke(); ctx.restore();
+  }
   function box(x, y, w, h, title, sub, color, fill = K.panel) {
-    rr(x, y, w, h, 12); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = color; ctx.stroke();
-    txt(title, x + w / 2, y + h / 2 - (sub ? 11 : 0), 18, K.text, 600, 'center');
+    ctx.fillStyle = K.ink; ctx.fillRect(x + 5, y + 5, w, h);
+    ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); hatch(x, y, w, h, color, 7, color === K.line ? 0.12 : 0.2);
+    ctx.lineWidth = 1.6; ctx.strokeStyle = K.ink; ctx.strokeRect(x, y, w, h);
+    ctx.fillStyle = color === K.line ? K.ink : color; ctx.fillRect(x, y, 6, h);
+    txt(title, x + w / 2, y + h / 2 - (sub ? 11 : 0), 18, K.text, 700, 'center', SERIF);
     if (sub) txt(sub, x + w / 2, y + h / 2 + 14, 14, K.dim, 500, 'center');
   }
   function wire(a, b, color, lw = 1.4) {
@@ -199,7 +228,7 @@
     rr(x - w / 2, y - h / 2, w, h, 8); ctx.fillStyle = alpha(color, 0.2); ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = color; ctx.stroke();
     txt(label, x, y + 1, 15, K.text, 600, 'center');
   }
-  function stat(label, value, x, color) { txt(label, x, 52, 16, K.dim, 500); ctx.font = `600 16px ${FONT}`; const w = ctx.measureText(label).width; txt(value, x + w + 10, 52, 24, color, 700); }
+  function stat(label, value, x, color) { txt(label, x, 52, 15, K.dim, 500); ctx.font = `500 15px ${FONT}`; const w = ctx.measureText(label).width; txt(value, x + w + 10, 50, 28, color, 800, 'left', SERIF); }
 
   // ── сцены: init() задаёт состояние, draw(t, dt) рисует кадр ─────────
   const SC = {};
@@ -252,7 +281,7 @@
       for (let i = 0; i < 12; i++) {
         const c = i % 4, r = Math.floor(i / 4), x = 320 + c * 160, y = 130 + r * 170;
         const down = (hw === i) || (bugOn && p - 4.2 > i * 0.06);
-        rr(x, y, 140, 140, 14); ctx.fillStyle = down ? alpha(K.queue, 0.2) : K.panel; ctx.fill(); ctx.strokeStyle = down ? K.queue : K.line; ctx.lineWidth = 1.5; ctx.stroke();
+        rr(x, y, 140, 140, 14); ctx.fillStyle = down ? alpha(K.queue, 0.08) : K.panel; ctx.fill(); ctx.strokeStyle = down ? K.queue : K.line; ctx.lineWidth = 1.5; ctx.stroke(); if (down) hatch(x, y, 140, 140, K.queue, 6, 0.4);
         txt('сервер ' + (i + 1), x + 70, y + 34, 16, K.text, 600, 'center');
         txt(bugOn || p > 7.6 ? 'v2.4' : 'v2.3', x + 70, y + 64, 15, bugOn ? K.queue : K.dim, 600, 'center');
         txt(down ? '✕ не отвечает' : '● работает', x + 70, y + 104, 15, down ? K.queue : K.hit, 600, 'center');
@@ -291,7 +320,7 @@
       box(40, 380, 170, 120, 'Читатели', '300 тыс./с', K.line);
       rr(500, 330, 280, 220, 16); ctx.fillStyle = K.panel; ctx.fill(); ctx.strokeStyle = this.load > 0.7 ? K.queue : K.miss; ctx.lineWidth = 2; ctx.stroke();
       txt('База данных', 640, 370, 19, K.text, 700, 'center'); txt('JOIN по всем подпискам', 640, 400, 15, K.dim, 500, 'center'); txt('на каждое открытие ленты', 640, 422, 15, K.dim, 500, 'center');
-      rr(530, 470, 220, 16, 8); ctx.fillStyle = '#10151b'; ctx.fill(); rr(530, 470, 220 * this.load, 16, 8); ctx.fillStyle = this.load > 0.7 ? K.queue : K.miss; ctx.fill();
+      rr(530, 470, 220, 16, 8); ctx.fillStyle = K.panel2; ctx.fill(); rr(530, 470, 220 * this.load, 16, 8); ctx.fillStyle = this.load > 0.7 ? K.queue : K.miss; ctx.fill();
       txt('загрузка ' + Math.round(this.load * 100) + ' %', 640, 512, 15, this.load > 0.7 ? K.queue : K.dim, 600, 'center');
       let inside = 0;
       for (let i = this.j.length - 1; i >= 0; i--) { const j = this.j[i]; j.t += dt;
@@ -332,7 +361,7 @@
         for (let i = 0; i < 60; i++) { const x = 330 + (i % 12) * 52, y = 170 + Math.floor(i / 12) * 66; const on = i < p * 3; rr(x, y, 40, 40, 8); ctx.fillStyle = on ? alpha(K.hit, 0.5) : alpha(K.queue, 0.18); ctx.fill(); ctx.strokeStyle = on ? K.hit : alpha(K.queue, 0.6); ctx.lineWidth = 1.2; ctx.stroke(); }
         txt('…и ещё 29 999 940 лент', 330, 520, 16, K.dim, 500);
         txt(`обновлено ${Math.round(done).toLocaleString('ru-RU')} из 30 000 000`, 330, 580, 19, K.queue, 700);
-        rr(330, 606, 600, 16, 8); ctx.fillStyle = '#10151b'; ctx.fill(); rr(330, 606, Math.max(8, 600 * done / 30e6), 16, 8); ctx.fillStyle = K.queue; ctx.fill();
+        rr(330, 606, 600, 16, 8); ctx.fillStyle = K.panel2; ctx.fill(); rr(330, 606, Math.max(8, 600 * done / 30e6), 16, 8); ctx.fillStyle = K.queue; ctx.fill();
         txt('очередь записей растёт, остальные твиты ждут', 330, 660, 16, K.queue, 600);
       } else {
         box(330, 150, 260, 90, 'Твиты обычных авторов', 'разложены заранее', K.hit);
@@ -364,7 +393,7 @@
       ctx.strokeStyle = K.line; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(80, base); ctx.lineTo(920, base); ctx.stroke();
       [10, 30, 100, 300, 1000, 3000].forEach(v => txt(v >= 1000 ? (v / 1000) + ' с' : v + ' мс', X(v), base + 24, 14, K.dim, 500, 'center'));
       for (let i = this.drops.length - 1; i >= 0; i--) { const d = this.drops[i]; d.t += dt; if (d.t > 0.6) { this.drops.splice(i, 1); continue; } dot({ x: X(d.v), y: 150 + d.t / 0.6 * (base - 160) }, d.v > p99 ? K.queue : K.hit, 4); }
-      const mark = (v, label, c, y) => { ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(X(v), 200); ctx.lineTo(X(v), base); ctx.stroke(); ctx.setLineDash([]); txt(label + ' ' + Math.round(v) + ' мс', X(v) + 8, y, 16, c, 700); };
+      const mark = (v, label, c, y) => { ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.moveTo(X(v), 200); ctx.lineTo(X(v), base); ctx.stroke(); ctx.setLineDash([]); const right = X(v) > 760; txt(label + ' ' + Math.round(v) + ' мс', X(v) + (right ? -8 : 8), y, 16, c, 700, right ? 'right' : 'left'); };
       mark(p50, 'p50', K.hit, 210); mark(mean, 'среднее', K.dim, 240); mark(p99, 'p99', K.queue, 270);
       stat('запросов', s.length.toLocaleString('ru-RU'), 80, K.text);
       txt('время ответа (логарифмическая шкала)', 80, base + 60, 15, K.dim, 500);
@@ -475,9 +504,11 @@
   }
   function render(i) {
     const sl = SLIDES[i];
-    textEl.innerHTML = `<div class="step">${String(i + 1).padStart(2, '0')} / ${SLIDES.length} · <a href="index.html">DDIA</a></div>
-      <h1>${sl.title}</h1>${sl.body}${sl.fact ? `<div class="fact"><b>${sl.fact[0]}</b><span>${sl.fact[1]}</span></div>` : ''}`;
+    textEl.innerHTML = `<div class="head"><a href="index.html">Клеппман · DDIA</a><span>Глава 1</span></div>
+      <h1><span class="no">Шаг ${i + 1} из ${SLIDES.length}</span>${sl.title}</h1>${sl.body}${sl.fact ? `<div class="fact"><b>${sl.fact[0]}</b><span>${sl.fact[1]}</span></div>` : ''}`;
     [...nav.children].forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    const fo = document.getElementById('folio'); if (fo) fo.textContent = '— ' + (i + 1) + ' —';
+    const em = document.getElementById('emblem'); em.classList.toggle('on', i === 0 || i === SLIDES.length - 1); em.classList.toggle('end', i === SLIDES.length - 1);
   }
   function show(i) { idx = i; build(SLIDES[i].scene); render(i); textEl.classList.remove('out'); if (portrait) scrollTo(0, 0); }
   function go(i) {
@@ -486,7 +517,7 @@
     target = i; textEl.classList.add('out');
     try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) {}
   }
-  SLIDES.forEach((sl, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Шаг ' + (i + 1) + ': ' + sl.title); b.onclick = e => { e.stopPropagation(); go(i); }; nav.appendChild(b); });
+  SLIDES.forEach((sl, i) => { const b = document.createElement('button'); b.textContent = String(i + 1); b.setAttribute('aria-label', 'Шаг ' + (i + 1) + ': ' + sl.title); b.onclick = e => { e.stopPropagation(); go(i); }; nav.appendChild(b); });
   addEventListener('keydown', e => {
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go((target ?? idx) + 1); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go((target ?? idx) - 1); }
